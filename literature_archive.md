@@ -197,11 +197,11 @@ Use the search box to filter by title, author, year, or filename.
 <td style="padding:0.25rem 0.5rem;"></td>
 <td style="padding:0.25rem 0.5rem;"><a href="/csj_literature/comEastWestJapanese.pdf">PDF</a> <span style="font-size:0.85em; color:#666;">(comEastWestJapanese.pdf)</span></td>
 </tr>
-<tr data-search="vol. 3 no. 4 summer 1977 sional scaling. experimental messages were introduced and the posttest interconcept 1977 craig-1977-limiting the scope.pdf">
-<td style="padding:0.25rem 0.5rem;">Vol. 3 No. 4 Summer 1977</td>
-<td style="padding:0.25rem 0.5rem;">sional scaling. Experimental messages were introduced and the posttest interconcept</td>
+<tr data-search="limiting the scope of the spacial model of communication effects. human communication research 3(4), 309-325 robert t. craig 1977 craig-1977-limiting the scope.pdf; doi 10.1111/j.1468-2958.1977.tb00534.x">
+<td style="padding:0.25rem 0.5rem;">Limiting the scope of the spacial model of communication effects. Human Communication Research 3(4), 309-325</td>
+<td style="padding:0.25rem 0.5rem;">Robert T. Craig</td>
 <td style="padding:0.25rem 0.5rem;">1977</td>
-<td style="padding:0.25rem 0.5rem;"><a href="/csj_literature/Craig-1977-Limiting the Scope.pdf">PDF</a> <span style="font-size:0.85em; color:#666;">(Craig-1977-Limiting the Scope.pdf)</span></td>
+<td style="padding:0.25rem 0.5rem;"><a href="/csj_literature/Craig-1977-Limiting the Scope.pdf">PDF</a> <span style="font-size:0.85em; color:#666;">(Craig-1977-Limiting the Scope.pdf; doi 10.1111/j.1468-2958.1977.tb00534.x)</span></td>
 </tr>
 <tr data-search="sistema galileo, una  representación compu tacional de las acti tudes y la presente entrevista se realizó a finales de 1998, mientras el entrevistador, guido demicheli 1998 demicheli00.pdf">
 <td style="padding:0.25rem 0.5rem;">SISTEMA GALILEO, UNA  REPRESENTACIÓN COMPU TACIONAL DE LAS ACTI TUDES Y</td>
@@ -497,11 +497,17 @@ Use the search box to filter by title, author, year, or filename.
 <td style="padding:0.25rem 0.5rem;">2006</td>
 <td style="padding:0.25rem 0.5rem;"><a href="/csj_literature/OCRCommunication_and_Commerce.pdf">PDF</a> <span style="font-size:0.85em; color:#666;">(OCRCommunication_and_Commerce.pdf)</span></td>
 </tr>
-<tr data-search="galilean rhetoric and practical theoryl galilean rhetoric and practical theoryl 1980 ocrcraig83.pdf">
-<td style="padding:0.25rem 0.5rem;">GALILEAN RHETORIC AND PRACTICAL THEORyl</td>
-<td style="padding:0.25rem 0.5rem;">GALILEAN RHETORIC AND PRACTICAL THEORyl</td>
-<td style="padding:0.25rem 0.5rem;">1980</td>
-<td style="padding:0.25rem 0.5rem;"><a href="/csj_literature/OCRcraig83.pdf">PDF</a> <span style="font-size:0.85em; color:#666;">(OCRcraig83.pdf)</span></td>
+<tr data-search="galilean rhetoric and practical theory. communication monographs 50(4), 395-412. a critique of galileo theory. robert t. craig 1983 ocrcraig83.pdf; doi 10.1080/03637758309390177">
+<td style="padding:0.25rem 0.5rem;">Galilean rhetoric and practical theory. Communication Monographs 50(4), 395-412. A critique of Galileo theory.</td>
+<td style="padding:0.25rem 0.5rem;">Robert T. Craig</td>
+<td style="padding:0.25rem 0.5rem;">1983</td>
+<td style="padding:0.25rem 0.5rem;"><a href="/csj_literature/OCRcraig83.pdf">PDF</a> <span style="font-size:0.85em; color:#666;">(OCRcraig83.pdf; doi 10.1080/03637758309390177)</span></td>
+</tr>
+<tr data-search="how we talk about how we talk: communication theory in the public interest (2004 ica presidential address). journal of communication 55(4), 659-667 robert t. craig 2005 doi 10.1111/j.1460-2466.2005.tb03015.x">
+<td style="padding:0.25rem 0.5rem;">How we talk about how we talk: Communication theory in the public interest (2004 ICA presidential address). Journal of Communication 55(4), 659-667</td>
+<td style="padding:0.25rem 0.5rem;">Robert T. Craig</td>
+<td style="padding:0.25rem 0.5rem;">2005</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1111/j.1460-2466.2005.tb03015.x">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1111/j.1460-2466.2005.tb03015.x)</span></td>
 </tr>
 <tr data-search="a cultural mediation approach to development and change nagoya, japan 1983 ocrculturalmediationapproach.pdf">
 <td style="padding:0.25rem 0.5rem;">A CULTURAL MEDIATION APPROACH TO DEVELOPMENT AND CHANGE</td>
