@@ -1325,6 +1325,66 @@ Use the search box to filter by title, author, year, or filename.
 <td style="padding:0.25rem 0.5rem;">2012</td>
 <td style="padding:0.25rem 0.5rem;"><a href="/csj_literature/Zhu12.pdf">PDF</a> <span style="font-size:0.85em; color:#666;">(Zhu12.pdf)</span></td>
 </tr>
+<tr data-search="study the structure of emotional processes: procedures for analysis of dynamic cognitive processes (doctoral dissertation, university at buffalo) hao chen 2009 hchen09diss.pdf">
+<td style="padding:0.25rem 0.5rem;">Study the structure of emotional processes: Procedures for analysis of dynamic cognitive processes (doctoral dissertation, University at Buffalo)</td>
+<td style="padding:0.25rem 0.5rem;">Hao Chen</td>
+<td style="padding:0.25rem 0.5rem;">2009</td>
+<td style="padding:0.25rem 0.5rem;"><a href="/csj_literature/hChen09diss.pdf">PDF</a> <span style="font-size:0.85em; color:#666;">(hChen09diss.pdf)</span></td>
+</tr>
+<tr data-search="hebbian inertia and massless reasoning: comparative cognitive architecture in human and large language model systems. quality &amp; quantity 60 e. iacobucci, j. woelfel 2026 doi 10.1007/s11135-026-02806-x">
+<td style="padding:0.25rem 0.5rem;">Hebbian inertia and massless reasoning: Comparative cognitive architecture in human and large language model systems. Quality &amp; Quantity 60</td>
+<td style="padding:0.25rem 0.5rem;">E. Iacobucci, J. Woelfel</td>
+<td style="padding:0.25rem 0.5rem;">2026</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1007/s11135-026-02806-x">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1007/s11135-026-02806-x)</span></td>
+</tr>
+<tr data-search="inertia in cognitive processes: the case of the covid-19 vaccine. quality &amp; quantity 58(2), 1147-1161 j. woelfel, e. l. fink, d. a. cai, k. anderson, a. iacobucci, h. wang 2024 doi 10.1007/s11135-023-01684-x">
+<td style="padding:0.25rem 0.5rem;">Inertia in cognitive processes: The case of the COVID-19 vaccine. Quality &amp; Quantity 58(2), 1147-1161</td>
+<td style="padding:0.25rem 0.5rem;">J. Woelfel, E. L. Fink, D. A. Cai, K. Anderson, A. Iacobucci, H. Wang</td>
+<td style="padding:0.25rem 0.5rem;">2024</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1007/s11135-023-01684-x">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1007/s11135-023-01684-x)</span></td>
+</tr>
+<tr data-search="convergences in cognitive science, social network analysis, pattern recognition and machine intelligence as dynamic processes in non-euclidean space. quality &amp; quantity 54 j. woelfel 2020 doi 10.1007/s11135-019-00852-2">
+<td style="padding:0.25rem 0.5rem;">Convergences in cognitive science, social network analysis, pattern recognition and machine intelligence as dynamic processes in non-Euclidean space. Quality &amp; Quantity 54</td>
+<td style="padding:0.25rem 0.5rem;">J. Woelfel</td>
+<td style="padding:0.25rem 0.5rem;">2020</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1007/s11135-019-00852-2">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1007/s11135-019-00852-2)</span></td>
+</tr>
+<tr data-search="multidimensional scaling. in the international encyclopedia of media psychology (wiley) e. l. fink, d. a. cai 2020 doi 10.1002/9781119011071.iemp0282">
+<td style="padding:0.25rem 0.5rem;">Multidimensional scaling. In The International Encyclopedia of Media Psychology (Wiley)</td>
+<td style="padding:0.25rem 0.5rem;">E. L. Fink, D. A. Cai</td>
+<td style="padding:0.25rem 0.5rem;">2020</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1002/9781119011071.iemp0282">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1002/9781119011071.iemp0282)</span></td>
+</tr>
+<tr data-search="multidimensional attitude change models: galileo. chapter 11 in political attitudes (wiley)  2016 doi 10.1002/9781118833162.ch11">
+<td style="padding:0.25rem 0.5rem;">Multidimensional attitude change models: Galileo. Chapter 11 in Political Attitudes (Wiley)</td>
+<td style="padding:0.25rem 0.5rem;"></td>
+<td style="padding:0.25rem 0.5rem;">2016</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1002/9781118833162.ch11">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1002/9781118833162.ch11)</span></td>
+</tr>
+<tr data-search="oscillation in beliefs and decisions. in j. p. dillard &amp; m. pfau (eds.), the persuasion handbook (pp. 17-38). sage e. l. fink, s. a. kaplowitz, s. m. hubbard 2002 doi 10.4135/9781412976046.n2">
+<td style="padding:0.25rem 0.5rem;">Oscillation in beliefs and decisions. In J. P. Dillard &amp; M. Pfau (Eds.), The Persuasion Handbook (pp. 17-38). Sage</td>
+<td style="padding:0.25rem 0.5rem;">E. L. Fink, S. A. Kaplowitz, S. M. Hubbard</td>
+<td style="padding:0.25rem 0.5rem;">2002</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.4135/9781412976046.n2">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.4135/9781412976046.n2)</span></td>
+</tr>
+<tr data-search="automatic mapping of social networks of actors from text corpora: time series analysis. in data mining for social network data (annals of information systems 12). springer j. a. danowski, n. cepela 2010 doi 10.1007/978-1-4419-6287-4_3">
+<td style="padding:0.25rem 0.5rem;">Automatic mapping of social networks of actors from text corpora: Time series analysis. In Data Mining for Social Network Data (Annals of Information Systems 12). Springer</td>
+<td style="padding:0.25rem 0.5rem;">J. A. Danowski, N. Cepela</td>
+<td style="padding:0.25rem 0.5rem;">2010</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1007/978-1-4419-6287-4_3">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1007/978-1-4419-6287-4_3)</span></td>
+</tr>
+<tr data-search="studying complex discursive systems: centering resonance analysis of communication. human communication research 28, 157-206 s. r. corman, t. kuhn, r. d. mcphee, k. j. dooley 2002 doi 10.1111/j.1468-2958.2002.tb00802.x">
+<td style="padding:0.25rem 0.5rem;">Studying complex discursive systems: Centering resonance analysis of communication. Human Communication Research 28, 157-206</td>
+<td style="padding:0.25rem 0.5rem;">S. R. Corman, T. Kuhn, R. D. McPhee, K. J. Dooley</td>
+<td style="padding:0.25rem 0.5rem;">2002</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1111/j.1468-2958.2002.tb00802.x">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1111/j.1468-2958.2002.tb00802.x)</span></td>
+</tr>
+<tr data-search="wikipedia as a space for discursive constructions of globalization. international communication gazette 81, 3-19 r. rubira, g. gil-egui 2019 doi 10.1177/1748048517736415">
+<td style="padding:0.25rem 0.5rem;">Wikipedia as a space for discursive constructions of globalization. International Communication Gazette 81, 3-19</td>
+<td style="padding:0.25rem 0.5rem;">R. Rubira, G. Gil-Egui</td>
+<td style="padding:0.25rem 0.5rem;">2019</td>
+<td style="padding:0.25rem 0.5rem;"><a href="https://doi.org/10.1177/1748048517736415">Publisher</a> <span style="font-size:0.85em; color:#666;">(doi 10.1177/1748048517736415)</span></td>
+</tr>
 </tbody></table>
 
 <script>
