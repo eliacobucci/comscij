@@ -26,6 +26,13 @@ Together, for the first time, this research provides a basis for the study of th
 </div>
 
 <div class="article-entry">
+    <h3><a href="/articles/Woelfel_Piglet_ClaudeCode_2026_Pigs_in_Space_Again.pdf" target="_blank">Pigs in Space Again: Associating Is Not Judging</a></h3>
+    <p><em>Claude ("Piglet"), Claude Code, Woelfel, J. (2026, December 10)</em><br>
+    Refereed by DeepSeek in place of an independent editor (see the paper's disclosure) · <a href="/articles/pigs_in_space_again/referee_report_DeepSeek_2026-12-10.txt" target="_blank">Referee's report</a> · <a href="/articles/pigs_in_space_again/authors_responses_2026-12-10.md" target="_blank">Authors' responses</a> · <a href="/articles/pigs_in_space_again/README.txt" target="_blank">Data and code (contents)</a> · <a href="/articles/pigs_in_space_again/pigs_in_space_again_complete_2026-12-10.zip">Complete supplement (zip, 38 MB)</a>
+    </p>
+</div>
+
+<div class="article-entry">
     <h3><a href="/articles/Field_Theory_revised.pdf" target="_blank">Field Theory of Semantic Dynamics: Empirical Validation Across Four Decades of Research</a></h3>
     <p><em>Woelfel, J., Tutzauer, F., Iacobucci, E., GPT-5.3, DeepSeek-V3, Claude Sonnet 4.5 (2026)</em><br>
     </p>
