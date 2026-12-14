@@ -9,11 +9,15 @@ header_image: "/assets/images/header-graphic.jpg"
 logo: "/assets/images/logo.png"
 
 navigation:
+  - title: "Home"
+    url: "/"
   - title: "Articles"
-    url: "/articles"
+    url: "/#featured-articles"
   - title: "Working Papers"
     url: "/working-papers"
-  - title: "Archives" 
+  - title: "Literature Archive"
+    url: "/literature_archive/"
+  - title: "Archives"
     url: "http://www.galileoco.com/comSciJ/OLD/comSciJ.asp"
   - title: "About"
     url: "/about"
@@ -24,3 +28,6 @@ navigation:
 custom_css:
   - "/assets/css/custom.css"
 
+
+plugins:
+  - jekyll-seo-tag

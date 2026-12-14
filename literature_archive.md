@@ -4,7 +4,6 @@ title: Galileo Literature Archive
 permalink: /literature_archive/
 ---
 
-# Galileo Literature Archive
 
 Use the search box to filter by title, author, year, or filename.
 

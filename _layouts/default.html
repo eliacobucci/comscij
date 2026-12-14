@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    {% for css in site.custom_css %}<link rel="stylesheet" href="{{ css | relative_url }}">
+    {% endfor %}
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Main">
+      <div class="container-lg px-3 site-nav-inner">
+        <a class="site-nav-title" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+        <ul>
+          {% for item in site.navigation %}
+          {% assign target = item.url | split: "#" | first %}
+          <li><a href="{{ item.url | relative_url }}"{% if item.url contains "://" %} target="_blank" rel="noopener"{% endif %}{% if target != "/" and page.url contains target %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </nav>
+    <div class="container-lg px-3 my-5 markdown-body">
+      {{ content }}
+      <div class="footer border-top border-gray-light mt-5 pt-3 text-gray site-footer">
+        {{ site.title }} · ISSN {{ site.issn }}
+      </div>
+    </div>
+  </body>
+</html>
