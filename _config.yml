@@ -11,6 +11,8 @@ logo: "/assets/images/logo.png"
 navigation:
   - title: "Articles"
     url: "/articles"
+  - title: "Working Papers"
+    url: "/working-papers"
   - title: "Archives" 
     url: "http://www.galileoco.com/comSciJ/OLD/comSciJ.asp"
   - title: "About"
