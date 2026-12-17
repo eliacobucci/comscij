@@ -13,6 +13,8 @@ navigation:
     url: "/"
   - title: "Articles"
     url: "/#featured-articles"
+  - title: "Catalogue"
+    url: "/catalogue/"
   - title: "Working Papers"
     url: "/working-papers"
   - title: "Literature Archive"

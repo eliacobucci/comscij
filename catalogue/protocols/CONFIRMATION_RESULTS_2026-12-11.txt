@@ -1,0 +1,28 @@
+CONFIRMATION TEST OF THE FROZEN PREDICTIONS (sealed/PREDICTIONS_sealed_nine_2026-12-11.md, sha256 c34f95d8...)
+
+field                      imag/real  eff dims real  log10 eff papers  imag/real (400)
+political_science          0.196±0.005     4.68±0.05              3.46            0.192
+economics                  0.167±0.003     5.92±0.04              3.97            0.154
+communication              0.197±0.006     4.94±0.07              4.00            0.180
+psychology                 0.158±0.000     6.05±0.01              4.18            0.152
+climate_science            0.159±0.005     5.91±0.05              4.58            0.143
+cardiology                 0.126±0.000     7.27±0.01              4.40            0.133
+computer_science_other     0.178±0.000     5.44±0.01              4.58            0.172
+physics                    0.151±0.000     6.06±0.01              5.21            0.154
+chemistry                  0.149±0.005     6.14±0.06              5.18            0.146
+
+== all nine (n = 9; |r| threshold 0.582)
+P1  r(imag/real, eff dims real) = -0.976  -> PASS;  partial | log10 eff papers = -0.979 -> negative (PASS)
+P2  r(imag/real full, imag/real 400) = +0.937  -> PASS
+P3a r(imag/real, log10 eff papers) = -0.612  -> PASS
+P3b RMS error: frozen line 0.0171; mean 0.177 (as frozen) 0.0249; mean 0.179 (as computed) 0.0259  -> PASS vs 0.177, PASS vs 0.179
+P4a U(social > natural, raw) = 17 of 20 (needs >= 18)  -> FAIL
+P4b U(social > natural, residuals from line) = 11 of 20 (prediction: below 18, no reliable gap)  -> as predicted (no gap)
+
+== eight, without communication (n = 8; |r| threshold 0.621)
+P1  r(imag/real, eff dims real) = -0.976  -> PASS;  partial | log10 eff papers = -0.985 -> negative (PASS)
+P2  r(imag/real full, imag/real 400) = +0.927  -> PASS
+P3a r(imag/real, log10 eff papers) = -0.580  -> FAIL
+P3b RMS error: frozen line 0.0163; mean 0.177 (as frozen) 0.0254; mean 0.179 (as computed) 0.0268  -> PASS vs 0.177, PASS vs 0.179
+P4a U(social > natural, raw) = 12 of 15 (needs >= 14)  -> FAIL
+P4b U(social > natural, residuals from line) = 6 of 15 (prediction: below 14, no reliable gap)  -> as predicted (no gap)

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huey Catalogue: Entries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js"></script>
+</head>
+<body>
+<style>
+/* VOICE work: a scientific catalogue under review
+   IDEA a printed astronomical catalogue: each numbered object opens with its plate (the live 3-D space), then its measured properties
+   PICTURE on each entry, Huey's own clean 3-D plot of the field's first three dimensions at true scale; on the index, the galaxies at true relative mass
+   COLOUR white plate, ink #10131a, prussian #0b4f8a for content words and links, carmine #c1121f for operators and the draft band
+   TYPE Literata display and text, IBM Plex Mono for archival tables
+   LAYOUT entry: title row, plot full width, plain-words summary, properties table, motion, journals, archive; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#555c69,#a3a9b5);--rule:light-dark(#d9dce2,#2a2f39);--blue:light-dark(#0b4f8a,#7fb2e5);--red:light-dark(#c1121f,#ff6b6b);--tint:light-dark(#f3f6fa,#161b23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--red);color:#fff;font-size:14px;padding-block:8px}
+.draft .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:16px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+h1{font-weight:600;font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:.1em 0 .3em}
+h2{font-weight:600;font-size:21px;margin:1.5em 0 .4em}
+.lede{font-size:17px;max-width:75ch}
+.cap{font-size:13px;color:var(--mute);margin:4px 0 10px}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+.plotbox{border:1px solid var(--rule);background:#fff;position:relative}
+#plot{width:100%;height:clamp(420px,62vh,640px)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctrl label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px}
+.ctrl button{font:14px Literata,Georgia,serif;padding:7px 12px;min-height:38px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.ctrl button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue)}
+.key{display:inline-flex;gap:14px;font-size:13px;color:var(--mute);margin-left:auto}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.scroll{overflow-x:auto;border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--tint)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.g td{background:var(--tint);font-weight:600}
+.pm{color:var(--mute);font-size:12.5px}
+.mono table{font:12.5px/1.4 "IBM Plex Mono",ui-monospace,monospace}.mono td{white-space:nowrap}
+pre{font:12.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;background:var(--tint);border:1px solid var(--rule);padding:14px;overflow-x:auto;white-space:pre}
+.warn{border-left:3px solid var(--red);padding:8px 14px;background:color-mix(in srgb,var(--red) 7%,var(--bg));margin:14px 0;font-size:15px}
+.sealed{border:1px dashed var(--mute);padding:14px;margin:12px 0;font-size:15px}
+.sky{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:22px 0 16px;margin:18px 0 8px}
+.obj{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:13px;width:var(--w)}
+.disc{width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--blue) 55%,#fff),var(--blue) 70%)}
+.obj.s .disc{background:repeating-linear-gradient(45deg,var(--rule) 0 4px,var(--bg) 4px 8px);border:1px solid var(--mute)}
+.obj span{text-align:center;line-height:1.2}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font:14px Literata,Georgia,serif;padding:7px 12px;min-height:38px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--blue);color:var(--blue)}
+.md p,.md li{max-width:78ch}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.key{margin-left:0}}
+</style>
+
+<div class="draft band"><div class="wrap"><span><b>Preliminary, pre-release.</b> Release 1 is not yet issued. Numbers may be corrected before it is; every change is logged. <a href="/catalogue/">Catalogue home</a> · <a href="/">Communication and Science Journal</a></span><span>Measured under standard filter v1.4, approved by J. Woelfel 8 December 2026</span></div></div>
+<div class="band"><div class="wrap">
+  <nav><a href="#home">Catalogue</a><a href="#filter">Standard filter v1.4</a><a href="#format">Entry format</a></nav>
+  <main id="view"><p>Loading the catalogue…</p></main>
+</div></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const view=document.getElementById('view');let D=null;
+
+function fmtv(f,v){if(v===null||v===undefined)return '';if(f.includes('%'))return (v*100).toFixed(1)+'%';const m=f.match(/\.(\d)f/);const d=m?+m[1]:0;return f.includes(',')?Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):Number(v).toFixed(d)}
+function fmte(f,s){if(s===null||s===undefined)return '';if(f.includes('%'))return (s*100).toFixed(1)+'%';const m=f.match(/\.(\d)f/);const d=Math.max(m?+m[1]:0,s<1&&!f.includes(',')?2:0);return Number(s).toLocaleString('en-US',{maximumFractionDigits:Math.max(d,s<10?2:0)})}
+function csvRows(t){const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){cur+='"';i++}else if(c=='"')q=false;else cur+=c}else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!='\r')cur+=c}if(cur!==''||row.length){row.push(cur);rows.push(row)}return rows}
+function csvTable(t){const r=csvRows(t);return `<div class="scroll mono"><table><thead><tr>${r[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x=>`<tr>${x.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function md(t){const L=t.split('\n');let h='',i=0;const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<code>$1</code>');
+  while(i<L.length){const l=L[i];if(/^#{1,3} /.test(l)){const k=l.match(/^#+/)[0].length;h+=`<h${k+1}>${inl(l.slice(k+1))}</h${k+1}>`;i++}
+  else if(l.startsWith('|')){const rows=[];while(i<L.length&&L[i].startsWith('|')){rows.push(L[i]);i++}const cells=r=>r.split('|').slice(1,-1).map(c=>c.trim());const b=rows.filter(r=>!/^\|[\s:|-]+\|$/.test(r));h+=`<div class="scroll"><table><thead><tr>${cells(b[0]).map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${b.slice(1).map(r=>`<tr>${cells(r).map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  else if(/^\s*- /.test(l)){h+='<ul>';while(i<L.length&&/^\s*- /.test(L[i])){h+=`<li>${inl(L[i].replace(/^\s*- /,''))}</li>`;i++}h+='</ul>'}
+  else if(!l.trim())i++;else{let p=l;i++;while(i<L.length&&L[i].trim()&&!/^(#|\||\s*- )/.test(L[i])){p+=' '+L[i];i++}h+=`<p>${inl(p)}</p>`}}return h}
+
+function home(){const E=D.entries,max=Math.max(...E.map(e=>e.words));
+  const sky=E.map(e=>{const s=Math.max(26,Math.round(150*Math.sqrt(e.words/max)));return `<a class="obj ${e.sealed?'s':''}" href="#${e.d}" style="--s:${s}px;--w:${Math.max(s,78)}px"><div class="disc" title="${esc(e.title)}: ${fmt(e.words)} words"></div><span><b>${e.d}</b><br>${esc(e.title)}</span></a>`}).join('');
+  view.innerHTML=`<h1>Huey Catalogue of Text-Based Cognitive Space</h1>
+  <p class="lede">Every scholarly community leaves a map of its thinking in what it writes. Huey, a learning network, reads a field's journals and draws that map: each concept is a point, and concepts used together sit close. We call each map a galaxy of knowledge. This catalogue measures every galaxy the same way, giving its mass (how much was written), its size and shape (how many independent directions its thinking takes, including the imaginary ones that ordinary maps cannot draw) and its motion over nine years, each number with its error.</p>
+  <p class="note">To read an entry, open a galaxy below: its live map comes first (drag to turn it), then a sentence saying what the numbers say, then the numbers themselves.</p>
+  <div class="sky">${sky}</div>
+  <p class="cap">The calibration entry (HC-0001, comscij), the 22 scholarly galaxies and the reference corpus (HC-0025, general written language) at true relative mass: each disc's area is proportional to the words in its text.</p>
+  <h2>Entries</h2>
+  <div class="scroll"><table><thead><tr><th>Designation</th><th>Collection</th><th class="n">Words</th><th class="n">Abstracts</th><th class="n">Journals</th><th>Half</th></tr></thead><tbody>${E.map(e=>`<tr><td><a href="#${e.d}">${e.d}</a></td><td>${esc(e.title)}</td><td class="n">${fmt(e.words)}</td><td class="n">${fmt(e.papers)}</td><td class="n">${e.journals.length}</td><td>${e.key==='comscij'?'calibration':e.key==='reference_wikipedia'?'reference':e.unsealed?'confirmation':'discovery'}</td></tr>`).join('')}</tbody></table></div>
+  <h2>How the entries were made</h2>
+  <p class="note"><b>Each entry describes the field's most-cited journals, not the whole field.</b> The journals were drawn by people (Scopus subject categories, as published by SCImago): the 25 the field cites most whose abstracts are openly available, with renamed or split journals kept whole. Journals that withhold their abstracts, mostly Elsevier's, could not be read and are named on each entry. English-language articles 2011–2019, each in the year it first appeared. Sizes are reported as they are.</p>
+  <p class="note"><b>Discovery and confirmation halves.</b> The entries were divided by lot into a discovery half (13 fields) and a confirmation half (9 fields). Patterns were sought in the discovery half only. Four predictions were written into the change log, fingerprinted and approved on 11 December 2026 at 06:08 ET. The confirmation half was then unsealed, after all 108 of its sealed files were checked against their fingerprints of 9 December, and tested once. Results: the primary prediction is confirmed (fields with more imaginary structure have fewer effective real dimensions; r = −0.98 in the confirmation half, against −0.79 in discovery). The ratio's stability on 400 concepts is confirmed, and so is the size line's predictive value. Two predictions are not confirmed: the ratio's correlation with size (−0.58 on the eight fields that count, against a threshold of −0.62), and the social–natural gap. Comparisons across entries will be shown in the article.</p>`}
+
+let CUR=null;
+function plot(e){const im=document.getElementById('imag').checked,lab=document.getElementById('lab').checked;
+  const go=c=>{CUR=c;const P=c.points,idx=P.map((p,i)=>i),ord=idx.slice().sort((a,b)=>P[b].n-P[a].n);
+  const showC=new Set(ord.filter(i=>!P[i].op).slice(0,45)),showO=new Set(ord.filter(i=>P[i].op).slice(0,12));
+  const mk=(op,col)=>{const s=idx.filter(i=>P[i].op===op);return {type:'scatter3d',mode:lab?'markers+text':'markers',name:op?'operators':'content words',
+    x:s.map(i=>P[i].x),y:s.map(i=>P[i].y),z:s.map(i=>im?P[i].i1:P[i].z),text:s.map(i=>lab&&(showC.has(i)||showO.has(i))?P[i].w:''),textfont:{size:11,color:'#555c69'},
+    hovertext:s.map(i=>P[i].w+'  ('+fmt(P[i].n)+' occurrences)'),hoverinfo:'text',marker:{size:s.map(i=>2+1.6*Math.log10(P[i].n)),color:col,opacity:.85,line:{width:0}}}};
+  const ax=t=>({title:{text:t,font:{size:12,color:'#555c69'}},color:'#555c69',gridcolor:'#d9dce2',zerolinecolor:'#555c69',showbackground:false,tickfont:{size:10,color:'#555c69'}});
+  Plotly.react('plot',[mk(false,'#1D9E75'),mk(true,'#BA7517')],{paper_bgcolor:'white',showlegend:false,margin:{l:0,r:0,t:0,b:0},
+    scene:{aspectmode:'data',xaxis:ax('real 1 ('+c.share[0]+'% of real spread)'),yaxis:ax('real 2 ('+c.share[1]+'%)'),zaxis:ax(im?'imaginary 1, ×i ('+c.ishare+'% of imaginary spread)':'real 3 ('+c.share[2]+'%)'),camera:{eye:{x:1.5,y:1.3,z:.9}}}},
+    {displayModeBar:false,responsive:true})};
+  if(CUR&&CUR.field==e.key)go(CUR);else fetch('coords/'+e.key+'.json').then(r=>r.json()).then(go)}
+
+function cellv(f,c){return c&&c[0]!==null?`${fmtv(f,c[0])}${c[1]!==null&&c[1]!==undefined?` <span class="pm">± ${fmte(f,c[1])}</span>`:''}`:''}
+function entry(e){
+  const head=`<p class="cap"><a href="#home">Catalogue</a> › ${e.d}</p><h1>${e.d} · ${esc(e.title)}</h1>`;
+  if(e.reference)return refEntry(e,head);
+  const journals=e.selection?`<h2>The text</h2><div class="warn"><b>The calibration entry.</b> ${esc(e.selection)}</div>`:`<h2>The journals</h2><p class="note">This entry describes the field's most-cited journals whose abstracts are openly available, not the whole field.</p><p>${e.journals.map(esc).join(' · ')}</p>
+    ${e.passed.length?`<div class="warn"><b>Passed over because their abstracts are not openly available (${e.passed.length}):</b> ${e.passed.map(esc).join(' · ')}. These rank among the field's most-cited journals; their absence shapes this entry.</div>`:'<p class="note">No highly ranked journal was passed over for lack of open abstracts.</p>'}`;
+  const archive=`<h2>Archive</h2><p class="note">The record as filed: the ReadMe and the tables in the catalogue format, with units, descriptors, errors (<code>e_</code>) and half-sample means (<code>h_</code>). The published entry also lists the identifier of every text.</p>
+    <div class="tabs">${['ReadMe','field.csv','field400.csv','motion.csv','journals.csv'].map((t,i)=>`<button data-t="${i}" aria-selected="${i==0}">${t}</button>`).join('')}</div><div id="arc"></div>`;
+  if(e.sealed){view.innerHTML=head+`<div class="sealed"><b>Sealed: confirmation half.</b> ${fmt(e.words)} words from ${fmt(e.papers)} abstracts in ${e.journals.length} journals. Its measurements open once the discovery-half patterns are written into the change log.</div>`+journals;return}
+  const cols=e.cols||['2011–2019','2011','2015','2019'];
+  const props=e.props.map(([g,rows])=>`<tr class="g"><td colspan="5">${esc(g)}</td></tr>`+rows.map(([lab,f,cs])=>`<tr><td>${esc(lab)}</td>${cs.map(c=>`<td class="n">${cellv(f,c)}</td>`).join('')}</tr>`).join('')).join('');
+  const mot=e.motion.map(([per,v,ent,lv])=>`<tr><td>${per}</td>${v.map((c,i)=>`<td class="n">${cellv(i<2?'.1%':'.2f',c)}</td>`).join('')}<td>${ent.length?esc(ent.slice(0,8).join(', '))+(ent.length>8?' …':''):'none'}</td><td>${lv.length?esc(lv.join(', ')):'none'}</td></tr>`).join('');
+  view.innerHTML=head+`<div class="ctrl"><span class="key" style="margin-left:0"><span><i style="background:#1D9E75"></i>content words</span><span><i style="background:#BA7517"></i>operators</span></span><label><input type="checkbox" id="imag"> third axis: first imaginary dimension</label><label><input type="checkbox" id="lab" checked> labels</label></div>
+    <div class="plotbox"><div id="plot"></div></div>
+    <p class="cap">The field's pooled 2011–2019 space in its first three of fifty dimensions, drawn at true scale. Drag to turn, scroll to zoom, hover for any word and its count; the 45 most frequent content words and 12 most frequent operators are labelled. Dimension 1 is word frequency.</p>
+    <p class="lede">${esc(e.summary)}</p>
+    <h2>Measured properties</h2><div class="scroll"><table><thead><tr><th>Property</th>${cols.map(c=>`<th class="n">${c}</th>`).join('')}</tr></thead><tbody>${props}</tbody></table></div>
+    <p class="cap">± is the error: the spread of ten random half-samples of the papers (five for the largest fields), used as it stands. Each period is measured on its own text, so its numbers carry that period's size.</p>
+    <h2>Motion</h2><div class="scroll"><table><thead><tr><th>Between</th><th class="n">Concepts moving beyond noise</th><th class="n">Neighbourhoods moving beyond noise</th><th class="n">Mass and motion (summed)</th><th class="n">Mass and motion (focal)</th><th>Entered</th><th>Left</th></tr></thead><tbody>${mot}</tbody></table></div>
+    <p class="cap">Beyond noise: farther than twice the calibrated noise floor. Mass and motion: correlation of a neighbourhood's mass with how far it moved beyond the floor; negative means heavier regions moved less.</p>`+journals+archive;
+  const arc=document.getElementById('arc'),srcs=[e.readme,e.fieldcsv,e.field400,e.motioncsv,e.journalscsv];
+  const showA=i=>{document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==i));arc.innerHTML=i==0?`<pre>${esc(srcs[0])}</pre>`:csvTable(srcs[i])};
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showA(+b.dataset.t)));showA(0);
+  document.getElementById('imag').addEventListener('change',()=>plot(e));document.getElementById('lab').addEventListener('change',()=>plot(e));
+  if(window.Plotly)plot(e);else document.getElementById('plot').textContent='The 3-D plot needs the Plotly library, which could not load.'}
+
+function refEntry(e,head){
+  const props=e.props.map(([g,rows])=>`<tr class="g"><td colspan="2">${esc(g)}</td></tr>`+rows.map(([lab,f,cs])=>`<tr><td>${esc(lab)}</td><td class="n">${cellv(f,cs[0])}</td></tr>`).join('')).join('');
+  view.innerHTML=head+`<div class="ctrl"><span class="key" style="margin-left:0"><span><i style="background:#1D9E75"></i>content words</span><span><i style="background:#BA7517"></i>operators</span></span><label><input type="checkbox" id="imag"> third axis: first imaginary dimension</label><label><input type="checkbox" id="lab" checked> labels</label></div>
+    <div class="plotbox"><div id="plot"></div></div>
+    <p class="cap">The reference corpus in its first three of fifty dimensions, at true scale. Drag to turn, scroll to zoom, hover for any word.</p>
+    <p class="lede">${esc(e.summary)}</p>
+    <div class="warn"><b>A reference, not a field.</b> General written language, measured through the same filter as every entry: the zero point the scholarly galaxies are compared with. Not in the lot. Sampled uniformly by article from English Wikipedia as it stood at the end of 2019, so its register is encyclopedic.</div>
+    <h2>Measured properties</h2><div class="scroll"><table><thead><tr><th>Property</th><th class="n">Whole sample</th></tr></thead><tbody>${props}</tbody></table></div>
+    <p class="cap">± is the spread of ten random half-samples of the articles. A single snapshot: no motion is measured.</p>
+    <h2>Archive</h2><div class="tabs">${['ReadMe','field.csv','field400.csv'].map((t,i)=>`<button data-t="${i}" aria-selected="${i==0}">${t}</button>`).join('')}</div><div id="arc"></div>`;
+  const arc=document.getElementById('arc'),srcs=[e.readme,e.fieldcsv,e.field400];
+  const showA=i=>{document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==i));arc.innerHTML=i==0?`<pre>${esc(srcs[0])}</pre>`:csvTable(srcs[i])};
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showA(+b.dataset.t)));showA(0);
+  document.getElementById('imag').addEventListener('change',()=>plot(e));document.getElementById('lab').addEventListener('change',()=>plot(e));
+  if(window.Plotly)plot(e)}
+
+function route(){if(!D)return;const h=location.hash.slice(1)||'home';
+  if(h=='filter')view.innerHTML=`<p class="cap"><a href="#home">Catalogue</a> › Standard filter</p><div class="md">${md(D.filter)}</div>`;
+  else if(h=='format'){const V=D.vocab;view.innerHTML=`<p class="cap"><a href="#home">Catalogue</a> › Entry format</p><h1>Catalogue entry format</h1><p class="lede">Every entry is a ReadMe file plus plain tables, after the standard the Strasbourg astronomical data centre (CDS) has required of catalogues since 1993, with a controlled vocabulary of descriptors after the astronomers' Unified Content Descriptors.</p><h2>ReadMe sections</h2><p>${V.sections.map(esc).join(' · ')}</p><h2>Units</h2><p>${V.units.map(u=>`<code>${esc(u)}</code>`).join(', ')}</p><h2>Descriptors</h2><p>${V.descriptors.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p><h2>The checker</h2><p class="note">Refuses an entry with a missing or misordered section, an undescribed or missing column, a unit or descriptor outside the vocabulary, a measured column without its error and half-sample companions, an empty cell where none is allowed, an undefined flag, or fingerprints that do not match the frozen files. All 22 entries pass; seven deliberately broken copies were each refused for the right reason.</p>`}
+  else{const e=D.entries.find(x=>x.d==h);e?entry(e):home()}window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;route()}).catch(()=>{view.innerHTML='<p>The catalogue data could not be loaded.</p>'});
+}
+</script>
+
+</body>
+</html>
